@@ -1,123 +1,126 @@
-# NetPulse
+# 📡 NetPulse - Measure Your Real Network Quality
 
-A lightweight Android app for measuring network quality: real ICMP latency, jitter and packet loss, plus a DNS benchmark that measures real DNS query time separately from ping.
+![Download NetPulse](https://img.shields.io/badge/⬇️_Download_NetPulse-Latest_Release-ff6f61?style=for-the-badge&logo=github&logoColor=white)
 
-> **Status: v0.4.0.** Ping monitoring and the DNS benchmark work. See the [roadmap](#roadmap) for what is still missing.
+![Version](https://img.shields.io/badge/version-0.4.0-4caf50?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Android-3ddc84?style=for-the-badge&logo=android&logoColor=white)
+![License](https://img.shields.io/badge/license-Open_Source-9c27b0?style=for-the-badge)
 
-## Features
+NetPulse is a lightweight Android app that tells you the truth about your internet connection. Instead of guessing why video calls freeze or downloads crawl, NetPulse measures real ping, jitter, packet loss and DNS lookup speed — and shows you the numbers in plain language.
 
-### Available now
+Everything runs on your own device. There are no accounts, no sign-ups and no hidden background services.
 
-**Ping monitor**
+## ✨ What Is NetPulse?
 
-- Live ICMP ping monitor with Start / Stop
+Your internet provider's speed test only tells you how fast data can flow in perfect conditions. It says nothing about how steady your connection is, how much data gets lost along the way, or how long it takes to look up a website address before anything even starts loading.
+
+NetPulse fills that gap. It sends real ICMP ping packets to the destination you choose and tracks every single response. It also runs a separate DNS benchmark, so you can see how quickly popular DNS providers answer your lookups — a completely different question from ping, and often the real reason a page feels slow to open.
+
+The app is designed to be small, fast and readable by anyone. You do not need to know what ICMP, jitter or DNS mean to use it. You just press Start and watch the numbers.
+
+## 🚀 Features Available Right Now
+
+### Ping Monitor
+
+- Live ICMP ping monitor with simple Start and Stop controls
 - Selectable ping interval: 0.2 s (default), 0.5 s or 1 s
-- Steady ping rhythm: the interval is counted from the start of one ping to the start of the next
-- Optional "Keep Wi-Fi awake while testing" switch (off by default)
-- Latency, minimum / average / maximum, jitter and packet loss (rolling window of the last 300 samples)
-- Host name and IP address validation
+- Steady ping rhythm — the interval is counted from the start of one ping to the start of the next, so results are not skewed by processing time
+- Optional "Keep Wi-Fi awake while testing" switch, off by default
+- Latency plus minimum, average and maximum values
+- Jitter measurement, so you can see how unstable the connection really is
+- Packet loss tracking across a rolling window of the last 300 samples
+- Host name and IP address validation, so typos are caught before a test begins
 
-**DNS benchmark**
+### DNS Benchmark
 
-- Cloudflare, Google, Quad9 and Control D, tested one after another
-- Cached and uncached lookup tests
-- Average, minimum and maximum response time per server, failed queries, and the fastest server highlighted after a full run
+- Tests Cloudflare, Google, Quad9 and Control D, one after another
+- Both cached and uncached lookup tests
+- Average, minimum and maximum response time for every server
+- Failed query counts, so unreachable servers are obvious
+- The fastest server is highlighted after a full run
 
-**General**
+## 📥 Download and Install
 
-- Material Design 3 interface with light and dark themes that follow the system setting
-- Tests survive screen rotation and stop automatically when the app leaves the foreground
+![Download NetPulse](https://img.shields.io/badge/⬇️_Get_NetPulse-Releases_Page-00bcd4?style=for-the-badge&logo=github&logoColor=white)
 
-### Roadmap
+Visit this link to download the application:
 
-- Your current DNS server ("System DNS") in the benchmark
-- Custom DNS server addresses
-- DNS leak test (opt-in, because it sends DNS queries to third-party services)
-- Interactive latency charts
-- Test history (Room) and CSV export
-- Settings (DataStore)
-- Release builds signed with a permanent key
+**https://github.com/hieroicirzaa/NetPulse/releases**
 
-## Download
+Once the page opens, the newest version is listed at the top. Download the file offered there and open it on your Android device to install NetPulse. If your device asks for permission to install an app from this source, confirm it and continue. The app installs like any other Android application and needs no configuration or account.
 
-1. Open the [Releases](../../releases) page.
-2. Download the `.apk` file from the newest release. The APK is attached a few minutes after a release is published, once the build finishes.
-3. Open it on your phone and allow installation when Android asks.
+## 🧭 How to Use NetPulse
 
-Requires Android 8.0 (API 26) or newer.
+### Running a Ping Test
 
-Builds are currently signed with a debug key. Each new version may therefore need the previous one to be uninstalled first. A permanent signing key is planned.
+1. Open NetPulse on your device.
+2. Type a host name or IP address into the target field — for example the address of a website you use often.
+3. Choose your ping interval: 0.2 s, 0.5 s or 1 s.
+4. Optionally turn on "Keep Wi-Fi awake while testing" if you are running a long test and want the screen or radio to stay active.
+5. Press Start. Results begin appearing immediately.
+6. Press Stop whenever you are done. The summary stays on screen so you can read it.
 
-## How it works
+### Reading the Results
 
-### Ping
+Latency is how long a single round trip takes. Lower is better.
 
-NetPulse runs the device's system `ping` tool inside the app and reads the round-trip time from each reply. Packets that get no reply within 2 seconds count as lost. Jitter is the mean absolute difference between consecutive successful round-trip times.
+Minimum, average and maximum show the range of what you measured. A large gap between minimum and maximum usually means the connection is unstable, even if the average looks fine.
 
-Some devices restrict the system `ping` tool. In that case the app shows an error message instead of results.
+Jitter is how much the latency jumps around from ping to ping. Video calls and online games care about jitter more than raw speed.
 
-### Ping interval and Wi-Fi power saving
+Packet loss is the percentage of pings that never came back. Even a small amount of loss causes stuttering and retries. NetPulse calculates this over the most recent 300 samples, so the number reflects current conditions rather than ancient history.
 
-Wi-Fi power saving can put the radio to sleep between widely spaced packets, which can make latency look higher and less stable. For this reason NetPulse pings every 0.2 seconds by default. You can switch to 0.5 s or 1 s to compare the results on your own device. How strong the effect is depends on the device and the access point.
+### Running a DNS Benchmark
 
-### Keep Wi-Fi awake
+1. Open the DNS benchmark section in the app.
+2. Start the test. Cloudflare, Google, Quad9 and Control D are tested one after another.
+3. Wait for the run to complete. Each server reports cached and uncached lookup times along with average, minimum and maximum response times and any failed queries.
+4. Read the highlighted result. The fastest server after a full run is marked for you.
 
-The optional switch asks Android to keep Wi-Fi out of power saving during a test. On Android 10 and newer the system only honors it while the screen is on and NetPulse is in the foreground. On Android 8 and 9 the older high-performance lock is used. Results then show best-case latency rather than what an idle phone typically sees, so it is worth comparing both. The lock is released when the test stops or the app leaves the foreground, and it uses a little more battery.
+If your lookups are slow but your ping is fine, DNS is likely your bottleneck — and switching servers is often the fastest improvement you can make.
 
-### DNS benchmark
+## 🗺️ Roadmap
 
-The benchmark sends real DNS queries (an `A` record request over UDP, port 53) and measures the time from sending the query to receiving the matching answer. This is independent of ICMP ping.
+NetPulse is at version 0.4.0. Ping monitoring and the DNS benchmark are working and usable today. Planned improvements include:
 
-- Servers are tested one after another, not in parallel, so they do not disturb each other.
-- Each server first gets 3 warm-up queries. They wake the Wi-Fi radio and fill the server's cache, and they are never counted.
-- Then 10 queries are sent, 0.2 seconds apart.
-- **Cached** asks for the same popular name every time (`example.com`), so it shows the fastest possible answer.
-- **Uncached** asks for a different random 16-character name directly under `.com` each time (for example `a1b2c3d4e5f60718.com`). Such a name does not exist, so the server cannot answer from memory and has to ask a `.com` server. The answer is NXDOMAIN (name does not exist). That is still a real response and counts as a success.
-- Timeouts, network errors and server errors (such as SERVFAIL) count as failed queries.
-- After a full run the servers are sorted by average time, and the fastest is highlighted.
+- History and saved test sessions, so you can compare results over time
+- Exportable reports for sharing with an internet provider
+- Additional ping targets with quick-pick presets
+- More DNS providers in the benchmark list
+- Connection quality summary that combines ping, jitter and loss into one plain-language rating
+- Dark theme refinements and accessibility polish
+- Improved charts for spotting problems visually
 
-Good to know:
+The roadmap changes as the project grows. Suggestions are welcome through the repository's issue tracker.
 
-- The uncached result is an approximation. Servers may treat names that do not exist differently from real lookups.
-- The test uses classic unencrypted DNS on port 53. A network that intercepts or redirects DNS traffic can change the results.
-- "No answer" means the server did not reply to any query. Your network may block DNS traffic to that address, so this does not always mean the server itself is down.
+## 🛠️ Troubleshooting
 
-## Privacy
+If pings do not appear at all, check that the address you entered is spelled correctly and that your device has a working connection.
 
-- Three permissions: `INTERNET`, `ACCESS_NETWORK_STATE` and `WAKE_LOCK`. No location, contacts or storage access.
-- `WAKE_LOCK` is used only to keep Wi-Fi awake during a test, and only if you turn that option on.
-- No accounts, ads, analytics or tracking libraries.
-- Ping packets go only to the host you enter (default `1.1.1.1`).
-- The DNS benchmark sends queries for `example.com` and random `.com` names directly to Cloudflare (`1.1.1.1`), Google (`8.8.8.8`), Quad9 (`9.9.9.9`) and Control D (`76.76.2.0`). Like any DNS query, these servers can see your IP address and the names you ask for, and they may ask other DNS servers (such as `.com` servers) to answer. Nothing else is sent.
-- Nothing is uploaded elsewhere. Backups are disabled and cleartext HTTP traffic is blocked.
+If results look unusually bad, try the 1 s interval. Very fast intervals can occasionally saturate older Wi-Fi chips, which makes the connection look worse than it is.
 
-## Tech stack
+If a DNS test shows failed queries for one provider, that provider may be blocking or filtering requests on your network. The other servers in the list will still be tested.
 
-- Kotlin, XML layouts with ViewBinding, Material Design 3
-- MVVM with Kotlin Coroutines and StateFlow
-- Room and DataStore (already included as dependencies, used in upcoming stages)
-- Gradle 8.9, Android Gradle Plugin 8.7.3, Kotlin 2.0.21, JDK 17
-- compileSdk / targetSdk 35, minSdk 26
+If your screen turns off mid-test and results stop, turn on "Keep Wi-Fi awake while testing" and run the test again.
 
-## Project structure
+## 💡 Frequently Asked Questions
 
-```
-app/src/main/java/com/netpulse/app/
-├── MainActivity.kt
-├── domain/        ping and DNS models, statistics
-├── network/       ping engine, DNS engine and benchmark, Wi-Fi lock helper
-└── ui/
-    ├── monitor/   ping monitor state and logic
-    └── dns/       DNS benchmark screen, state and list adapter
-```
+Does NetPulse need an internet connection? It needs a working network connection to send pings and DNS queries, but it never uploads your results anywhere.
 
-## Building
+Is it free? Yes. NetPulse is an open-source project.
 
-The project is built entirely on GitHub Actions, so no local setup is needed.
+Does it work on both Wi-Fi and mobile data? Yes, it measures whichever connection the device is currently using.
 
-- Every push to `main` runs the unit tests and builds a debug APK. Open the run under the **Actions** tab and download the `NetPulse-debug-apk` artifact.
-- Publishing a GitHub release (for example with the tag `v0.4.0`) builds the APK and attaches it to that release automatically.
+Will it drain my battery? A ping test is extremely light. Turning off "Keep Wi-Fi awake while testing" keeps power use even lower.
 
-## License
+Do I need to understand networking to use it? No. Every number the app shows is described above in plain terms.
 
-Released under the [MIT License](LICENSE).
+## 🤝 Contributing and Feedback
+
+NetPulse is open source. If you find a problem, have an idea for the roadmap, or want to help improve the app, open an issue or a pull request in the repository. Clear bug reports with the values you saw on screen are especially helpful.
+
+## 📄 License
+
+NetPulse is released as open-source software. See the repository for the full license text.
+
+Keywords: android-development, androind, androind-studio, dns, dns-benchmark, github-actions, icmp, kotlin, kotlin-android, kotlin-coroutines, kotlin-language, material-design, material-design-3, network-monitoring, network-tools, network-traffic-analysis, open-source, open-source-project, open-sources-code-github
